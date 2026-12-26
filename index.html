@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyMaster — Alertes prix de vols</title>
+<meta name="description" content="Fixe ton budget, SkyMaster surveille le prix de ton vol et te prévient quand il passe dessous. Inscris-toi pour être prévenu du lancement.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0D0D0D; --surface:#1C1C1C; --soft:#2A2A2A; --text:#FFFFFF; --muted:#8A8A8A; --red:#E5322D; --redText:#FF6B5E; --green:#30D158; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: Manrope, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 520px; margin: 0 auto; padding: 56px 22px 40px; min-height: 100vh; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 46px; height: 46px; }
+  .brand span { font-weight: 800; font-size: 24px; letter-spacing: -0.3px; }
+  h1 { font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -1px; margin-top: 44px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { color: #C9C9C9; font-weight: 500; font-size: 17px; line-height: 1.5; margin-top: 16px; }
+  .card { background: var(--surface); border-radius: 22px; padding: 18px; margin-top: 30px; }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; }
+  .codes { font-weight: 800; font-size: 20px; }
+  .cities { color: var(--muted); font-size: 13px; font-weight: 500; margin-top: 2px; }
+  .price { font-weight: 800; font-size: 24px; text-align: right; }
+  .old { color: var(--muted); text-decoration: line-through; font-size: 14px; font-weight: 700; text-align: right; }
+  .pill { display: inline-block; background: #10301C; color: var(--green); font-weight: 700; font-size: 12px; border-radius: 99px; padding: 3px 9px; margin-top: 6px; }
+  .notif { display: flex; gap: 12px; align-items: center; background: var(--soft); border-radius: 16px; padding: 12px; margin-top: 14px; }
+  .notif img { width: 36px; height: 36px; background: var(--bg); border-radius: 9px; padding: 4px; }
+  .notif b { display: block; font-size: 14px; }
+  .notif small { color: #C9C9C9; font-size: 14px; font-weight: 500; }
+  .example { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; }
+  ul { list-style: none; margin-top: 28px; display: grid; gap: 14px; }
+  li { display: flex; gap: 12px; font-size: 16px; line-height: 1.45; font-weight: 500; color: #DADADA; }
+  li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-top: 8px; }
+  li b { color: var(--text); }
+  form { margin-top: 34px; display: grid; gap: 10px; }
+  label.title { font-weight: 800; font-size: 20px; }
+  input[type=email] { width: 100%; background: var(--surface); border: 1.5px solid var(--soft); color: var(--text); font: inherit; font-weight: 700; font-size: 17px; border-radius: 16px; padding: 16px; outline: none; }
+  input[type=email]:focus { border-color: var(--red); }
+  input[type=email]::placeholder { color: #5E5E5E; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  button { background: var(--red); color: #fff; border: 0; font: inherit; font-weight: 800; font-size: 17px; border-radius: 99px; padding: 17px; cursor: pointer; transition: transform .1s, opacity .2s; }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.6; }
+  .msg { font-size: 15px; font-weight: 700; min-height: 22px; }
+  .msg.ok { color: var(--green); }
+  .msg.err { color: var(--redText); }
+  .fine { color: var(--muted); font-size: 13px; line-height: 1.5; font-weight: 500; }
+  footer { margin-top: auto; padding-top: 44px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  footer .soon { color: var(--redText); font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+  .lang { position: absolute; top: 18px; right: 18px; background: var(--soft); color: var(--text); border-radius: 99px; padding: 7px 12px; font-size: 13px; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+<a class="lang" id="lang" href="#" aria-label="Language">EN</a>
+<main>
+  <div class="brand"><img src="logo.png" alt=""><span>SkyMaster</span></div>
+
+  <h1 data-i18n-html="title">Fixe ton budget.<br><em>On surveille le prix</em> pour toi.</h1>
+  <p class="lead" data-i18n="lead">Choisis ton vol et le prix que tu veux payer. SkyMaster suit le prix et t’envoie une notification dès qu’il passe sous ton budget.</p>
+
+  <div class="card" aria-hidden="true">
+    <div class="example" data-i18n="example">Exemple illustratif</div>
+    <div class="row">
+      <div><div class="codes">YMQ → PAR</div><div class="cities" data-i18n="cities">Montréal → Paris · aller simple</div></div>
+      <div><div class="old" data-i18n="old">362 €</div><div class="price" data-i18n="price">270 €</div></div>
+    </div>
+    <span class="pill" data-i18n="saved">↓ 92 € sous le prix de ta recherche</span>
+    <div class="notif"><img src="logo.png" alt=""><div><b>SkyMaster</b><small data-i18n="notif">Sous ton budget : 270 €</small></div></div>
+  </div>
+
+  <ul>
+    <li><span data-i18n-html="p1"><b>Ton prix, pas le nôtre.</b> Tu fixes le budget, on te prévient quand le prix passe dessous.</span></li>
+    <li><span data-i18n-html="p2"><b>Que des vrais prix.</b> L’historique affiché, ce sont les prix réellement relevés. Aucune prédiction.</span></li>
+    <li><span data-i18n-html="p3"><b>Rien de caché.</b> Pas de frais ajoutés. Les liens partenaires sont indiqués, et chaque prix est à confirmer chez le vendeur.</span></li>
+  </ul>
+
+  <form id="form" novalidate>
+    <label class="title" for="email" data-i18n="formTitle">Sois prévenu du lancement</label>
+    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required data-i18n-ph="placeholder" placeholder="ton@email.com">
+    <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="btn" type="submit" data-i18n="button">Me prévenir au lancement</button>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="fine" data-i18n="privacy">On t’écrit au lancement, c’est tout. Pas de spam, ton e-mail n’est jamais revendu.</p>
+  </form>
+
+  <footer>
+    <div class="soon" data-i18n="soon">Bientôt sur l’App Store</div>
+    <div data-i18n="source">Prix issus des données Aviasales (prix déjà vus par d’autres voyageurs). Ils peuvent changer : toujours à confirmer avant de réserver.</div>
+  </footer>
+</main>
+
+<script>
+// Adresse de la fonction Supabase « liste-attente ». Ce n'est pas une clé : la fonction fait le travail côté serveur.
+const ENDPOINT = 'https://bwklwudguzmuibjvveda.supabase.co/functions/v1/liste-attente';
+
+const EN = {
+  title: 'Set your budget.<br><em>We watch the price</em> for you.',
+  lead: 'Pick your flight and the price you want to pay. SkyMaster tracks the price and notifies you as soon as it drops below your budget.',
+  example: 'Illustrative example',
+  old: '€362',
+  price: '€270',
+  cities: 'Montreal → Paris · one way',
+  saved: '↓ €92 below the price when you searched',
+  notif: 'Below your budget: €270',
+  p1: '<b>Your price, not ours.</b> You set the budget, we tell you when the price drops below it.',
+  p2: '<b>Only real prices.</b> The history you see is prices we actually recorded. No predictions.',
+  p3: '<b>Nothing hidden.</b> No added fees. Partner links are labelled, and every price must be confirmed with the seller.',
+  formTitle: 'Get notified at launch',
+  placeholder: 'you@email.com',
+  button: 'Notify me at launch',
+  privacy: 'We’ll email you at launch, that’s it. No spam, your email is never sold.',
+  soon: 'Coming soon to the App Store',
+  source: 'Prices come from Aviasales data (prices already seen by other travellers). They can change: always confirm before booking.',
+  ok: 'You’re on the list! We’ll let you know at launch.',
+  bad: 'That email address doesn’t look right.',
+  fail: 'Something went wrong. Please try again in a moment.',
+  sending: 'Sending…',
+};
+const FR = {};
+document.querySelectorAll('[data-i18n]').forEach(el => FR[el.dataset.i18n] = el.textContent);
+document.querySelectorAll('[data-i18n-html]').forEach(el => FR[el.dataset.i18nHtml] = el.innerHTML);
+FR.placeholder = 'ton@email.com';
+Object.assign(FR, { ok: 'C’est noté ! On te prévient au lancement.', bad: 'Cette adresse e-mail n’a pas l’air correcte.', fail: 'Oups, ça n’a pas marché. Réessaie dans un instant.', sending: 'Envoi…' });
+
+let lang = (new URLSearchParams(location.search).get('lang') || navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+function apply() {
+  const T = lang === 'fr' ? FR : EN;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = T[el.dataset.i18n]);
+  document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = T[el.dataset.i18nHtml]);
+  document.getElementById('email').placeholder = T.placeholder;
+  document.getElementById('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+  document.title = lang === 'fr' ? 'SkyMaster — Alertes prix de vols' : 'SkyMaster — Flight price alerts';
+}
+document.getElementById('lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'fr' ? 'en' : 'fr'; apply(); });
+apply();
+
+const form = document.getElementById('form'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const T = lang === 'fr' ? FR : EN;
+  const email = form.email.value.trim();
+  msg.className = 'msg';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = T.bad; msg.classList.add('err'); return; }
+  btn.disabled = true; btn.textContent = T.sending;
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, lang, site: form.site.value }) });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.ok) { msg.textContent = T.ok; msg.classList.add('ok'); form.email.value = ''; }
+    else { msg.textContent = data.erreur === 'email' ? T.bad : T.fail; msg.classList.add('err'); }
+  } catch { msg.textContent = T.fail; msg.classList.add('err'); }
+  btn.disabled = false; btn.textContent = T.button;
+});
+</script>
+</body>
+</html>
