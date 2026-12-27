@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyMaster — Politique de confidentialité</title>
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0D0D0D; --surface:#1C1C1C; --soft:#2A2A2A; --text:#FFFFFF; --muted:#8A8A8A; --red:#E5322D; --redText:#FF6B5E; --green:#30D158; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: Manrope, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 520px; margin: 0 auto; padding: 56px 22px 40px; min-height: 100vh; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 46px; height: 46px; }
+  .brand span { font-weight: 800; font-size: 24px; letter-spacing: -0.3px; }
+  footer { margin-top: auto; padding-top: 44px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .lang { position: absolute; top: 18px; right: 18px; background: var(--soft); color: var(--text); border-radius: 99px; padding: 7px 12px; font-size: 13px; font-weight: 800; text-decoration: none; }
+  main { min-height: auto; }
+  h1 { font-weight: 800; font-size: 32px; line-height: 1.15; letter-spacing: -0.6px; margin-top: 36px; }
+  .date { color: var(--muted); font-size: 14px; font-weight: 500; margin-top: 8px; }
+  h2 { font-weight: 800; font-size: 19px; margin-top: 30px; }
+  p, li { color: #DADADA; font-size: 16px; line-height: 1.55; font-weight: 500; margin-top: 10px; }
+  ul { padding-left: 20px; }
+  b { color: var(--text); }
+  a { color: var(--redText); }
+  .todo { color: var(--redText); font-weight: 800; }
+  article[lang=en] { display: none; }
+  html[lang=en] article[lang=fr] { display: none; }
+  html[lang=en] article[lang=en] { display: block; }
+</style>
+</head>
+<body>
+<a class="lang" id="lang" href="#" aria-label="Language">EN</a>
+<main>
+  <a href="./" style="text-decoration:none;color:inherit"><div class="brand"><img src="logo.png" alt=""><span>SkyMaster</span></div></a>
+
+  <article lang="fr">
+    <h1>Politique de confidentialité</h1>
+    <p class="date">Dernière mise à jour : 27 décembre 2026</p>
+
+    <h2>1. Qui est responsable</h2>
+    <p>SkyMaster est une application d’alertes de prix de vols éditée par <span class="todo">[nom de l’éditeur — à compléter]</span>. Pour toute question sur vos données : <span class="todo">[e-mail de contact — à compléter]</span>.</p>
+
+    <h2>2. Les données que nous utilisons</h2>
+    <ul>
+      <li><b>Votre compte</b> : votre adresse e-mail et votre mot de passe. Le mot de passe est stocké chiffré par notre hébergeur : personne ne peut le lire, pas même nous.</li>
+      <li><b>Vos alertes</b> : les trajets, dates ou mois, le prix que vous visez, la devise et l’état de l’alerte (active ou en pause).</li>
+      <li><b>Les notifications</b> : si vous les acceptez, l’adresse de notification de votre iPhone et la langue de l’appli, pour vous envoyer les alertes.</li>
+      <li><b>Vos recherches</b> : les villes et les dates recherchées sont envoyées à notre serveur pour obtenir les prix. Les prix trouvés sont gardés dans un historique qui ne contient aucune donnée personnelle. Vos dernières recherches, votre langue et votre devise sont gardées seulement sur votre téléphone.</li>
+      <li><b>La liste d’attente</b> (sur ce site) : votre adresse e-mail et votre langue.</li>
+    </ul>
+
+    <h2>3. Pourquoi</h2>
+    <p>Uniquement pour faire fonctionner le service : votre compte, vos alertes et leurs notifications, et pour vous prévenir du lancement si vous êtes inscrit à la liste d’attente. Les notifications et la liste d’attente reposent sur votre accord, que vous pouvez retirer à tout moment.</p>
+
+    <h2>4. Ce que nous ne faisons pas</h2>
+    <p>Pas de publicité, pas de pistage publicitaire, pas d’outil d’analyse, et nous ne vendons ni ne louons vos données.</p>
+
+    <h2>5. Les services qui nous aident</h2>
+    <ul>
+      <li><b>Supabase</b> héberge le compte, les alertes et la liste d’attente, dans l’Union européenne (Paris).</li>
+      <li><b>Expo et Apple</b> acheminent les notifications jusqu’à votre iPhone.</li>
+      <li><b>Travelpayouts / Aviasales</b> fournit les prix. Notre serveur leur envoie seulement les villes et les dates, jamais d’information sur vous. Quand vous touchez « Réserver », vous arrivez sur le site du partenaire, qui a sa propre politique de confidentialité. Le lien contient l’identifiant partenaire de SkyMaster, pas vos données.</li>
+      <li><b>GitHub Pages</b> héberge ce site.</li>
+    </ul>
+
+    <h2>6. Combien de temps</h2>
+    <p>Vos données de compte sont gardées tant que votre compte existe. Quand vous le supprimez, votre compte, vos alertes et vos notifications sont effacés tout de suite. L’e-mail de la liste d’attente est gardé jusqu’à l’e-mail de lancement, puis effacé, ou avant sur simple demande.</p>
+
+    <h2>7. Vos droits</h2>
+    <p>Vous pouvez accéder à vos données, les corriger, les effacer ou vous opposer à leur utilisation. Pour supprimer votre compte : dans l’appli, <b>Compte → Supprimer mon compte</b>. Pour tout le reste, ou pour quitter la liste d’attente, écrivez-nous à l’adresse ci-dessus. Vous pouvez aussi déposer une réclamation auprès de l’autorité de protection des données de votre pays (en France, la CNIL).</p>
+
+    <h2>8. Enfants</h2>
+    <p>SkyMaster ne s’adresse pas aux enfants de moins de 15 ans.</p>
+
+    <h2>9. Changements</h2>
+    <p>Si cette politique change, nous mettrons à jour cette page et sa date.</p>
+  </article>
+
+  <article lang="en">
+    <h1>Privacy policy</h1>
+    <p class="date">Last updated: December 27, 2026</p>
+
+    <h2>1. Who is responsible</h2>
+    <p>SkyMaster is a flight price alert app published by <span class="todo">[publisher name — to be completed]</span>. For any question about your data: <span class="todo">[contact email — to be completed]</span>.</p>
+
+    <h2>2. The data we use</h2>
+    <ul>
+      <li><b>Your account</b>: your email address and password. The password is stored encrypted by our host: nobody can read it, not even us.</li>
+      <li><b>Your alerts</b>: routes, dates or months, your target price, the currency and the alert’s state (active or paused).</li>
+      <li><b>Notifications</b>: if you allow them, your iPhone’s notification address and the app language, to send you alerts.</li>
+      <li><b>Your searches</b>: the cities and dates you search are sent to our server to get prices. Prices found are kept in a history that contains no personal data. Your recent searches, language and currency stay only on your phone.</li>
+      <li><b>The waitlist</b> (on this website): your email address and language.</li>
+    </ul>
+
+    <h2>3. Why</h2>
+    <p>Only to run the service: your account, your alerts and their notifications, and to tell you about the launch if you joined the waitlist. Notifications and the waitlist rely on your consent, which you can withdraw at any time.</p>
+
+    <h2>4. What we don’t do</h2>
+    <p>No ads, no ad tracking, no analytics tools, and we never sell or rent your data.</p>
+
+    <h2>5. Services that help us</h2>
+    <ul>
+      <li><b>Supabase</b> hosts accounts, alerts and the waitlist in the European Union (Paris).</li>
+      <li><b>Expo and Apple</b> deliver notifications to your iPhone.</li>
+      <li><b>Travelpayouts / Aviasales</b> provides prices. Our server only sends them cities and dates, never information about you. When you tap “Book”, you go to the partner’s website, which has its own privacy policy. The link contains SkyMaster’s partner ID, not your data.</li>
+      <li><b>GitHub Pages</b> hosts this website.</li>
+    </ul>
+
+    <h2>6. How long</h2>
+    <p>Account data is kept as long as your account exists. When you delete it, your account, alerts and notifications are erased right away. Waitlist emails are kept until the launch email, then erased, or earlier on request.</p>
+
+    <h2>7. Your rights</h2>
+    <p>You can access, correct or erase your data, or object to its use. To delete your account: in the app, <b>Account → Delete my account</b>. For anything else, or to leave the waitlist, write to the address above. You can also file a complaint with your country’s data protection authority.</p>
+
+    <h2>8. Children</h2>
+    <p>SkyMaster is not intended for children under 15.</p>
+
+    <h2>9. Changes</h2>
+    <p>If this policy changes, we will update this page and its date.</p>
+  </article>
+
+  <footer><a href="./">SkyMaster</a></footer>
+</main>
+<script>
+let lang = (new URLSearchParams(location.search).get('lang') || navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+const btn = document.getElementById('lang');
+function apply() {
+  document.documentElement.lang = lang;
+  document.title = 'SkyMaster — ' + (lang === 'fr' ? 'Politique de confidentialité' : 'Privacy policy');
+  btn.textContent = lang === 'fr' ? 'EN' : 'FR';
+}
+btn.addEventListener('click', e => { e.preventDefault(); lang = lang === 'fr' ? 'en' : 'fr'; apply(); });
+apply();
+</script>
+</body>
+</html>
